@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ISOVOX</title>
+<meta name="description" content="A multiplayer isometric voxel prototype. The world is going dark — you carry what light is left.">
+<meta name="theme-color" content="#0d0f12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230d0f12'/%3E%3Crect x='4.7' y='4.7' width='6.6' height='6.6' fill='%23d99a3e' transform='rotate(45 8 8)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.js",
+  "three/addons/": "./vendor/jsm/"
+}}
+</script>
+</head>
+<body>
+
+<div id="viewport"></div>
+
+<!-- ------------------------------------------------------------------ HUD -->
+<div class="hud ui">
+
+  <div class="corner tl">
+    <div class="mark">ISOVOX</div>
+    <div class="sub"><span id="seedTag">SEED —</span> · <span id="coords">— — —</span> · <span id="fps">—</span> fps</div>
+  </div>
+
+  <div class="corner tr">
+    <div class="beacon">
+      <div class="bl" id="beaconLabel">BEACON</div>
+      <div class="btrack"><div id="beaconFill" class="bfill"></div></div>
+      <div class="bval" id="beaconVal">0 / 2500</div>
+    </div>
+  </div>
+
+  <div class="corner bl">
+    <div class="wick">
+      <div class="wl">LUMEN<span id="lumenVal" class="wv">045</span></div>
+      <div class="wtrack"><div id="lumenFill" class="wfill"></div></div>
+    </div>
+    <div class="digwrap" id="digWrap"><div class="digtrack"><div id="digRing" class="digfill"></div></div></div>
+  </div>
+
+  <div class="corner bc">
+    <div class="hotbar" id="hotbar">
+      <div class="slot sel" data-i="0"><b>1</b><i class="sw s-slate"></i></div>
+      <div class="slot" data-i="1"><b>2</b><i class="sw s-bone"></i></div>
+      <div class="slot" data-i="2"><b>3</b><i class="sw s-rune"></i></div>
+      <div class="slot" data-i="3"><b>4</b><i class="sw s-amber"></i></div>
+      <div class="slot" data-i="4"><b>5</b><i class="sw s-lamp"></i></div>
+    </div>
+    <div id="slotName" class="slotname">Slate</div>
+  </div>
+
+  <div class="corner br chat" id="chatBox">
+    <div id="chatLog" class="chatlog"></div>
+    <input id="chatInput" class="chatinput" maxlength="240" placeholder="say something…">
+  </div>
+
+  <div class="corner tr2 tools">
+    <button id="btnPal" class="tool">Palette · <span id="palName">Ember</span></button>
+    <button id="btnBloom" class="tool">Bloom</button>
+    <button id="btnAO" class="tool">AO</button>
+    <button id="btnZoomIn" class="tool" title="zoom in">+</button>
+    <button id="btnZoomOut" class="tool" title="zoom out">−</button>
+  </div>
+
+  <div id="toasts"></div>
+
+  <div class="hint">
+    <span><b>WASD</b> move</span><span><b>Space</b> jump</span><span><b>Q/E</b> rotate</span>
+    <span><b>LMB</b> dig</span><span><b>RMB</b> place</span><span><b>1–5</b> block</span>
+    <span><b>F</b> offer Lumen at the Beacon</span><span><b>Enter</b> chat</span>
+  </div>
+</div>
+
+<!-- ----------------------------------------------------------------- JOIN -->
+<div id="overlay" class="overlay ui">
+  <div class="card">
+    <div class="glyph"></div>
+    <h1>ISOVOX</h1>
+    <p class="tag">The world is going dark.<br>You carry what light is left.</p>
+    <label class="fl" for="nameInput">Your wick-name</label>
+    <input id="nameInput" maxlength="16" placeholder="unnamed" autocomplete="off" spellcheck="false">
+    <button id="joinBtn">KINDLE</button>
+    <div id="overlayMsg" class="omsg"></div>
+  </div>
+</div>
+
+<script type="module" src="./js/client.js"></script>
+</body>
+</html>

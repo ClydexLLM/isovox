@@ -1,0 +1,15 @@
+{
+  "name": "isovox",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Multiplayer isometric destructible-voxel prototype. Illuminated-voxel art, lumen light economy.",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "dev": "node --watch server/server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": { "node": ">=20" }
+}
