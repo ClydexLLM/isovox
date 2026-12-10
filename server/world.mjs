@@ -113,10 +113,10 @@ export class World {
       const i = idx(x, y, z);
       const t = w[i];
       if (t !== STONE && t !== MOSS) continue;
-      const v1 = fbm3(x * 0.085, y * 0.085, z * 0.085, s + 211, 3);
-      if (Math.abs(v1 - 0.5) < 0.010) { w[i] = AMBER; continue; }
-      const v2 = fbm3(x * 0.062 + 19, y * 0.062, z * 0.062 + 11, s + 307, 3);
-      if (Math.abs(v2 - 0.5) < 0.010) w[i] = VERD;
+      const v1 = fbm3(x * 0.13, y * 0.13, z * 0.13, s + 211, 3);
+      if (Math.abs(v1 - 0.5) < 0.007) { w[i] = AMBER; continue; }
+      const v2 = fbm3(x * 0.10 + 19, y * 0.10, z * 0.10 + 11, s + 307, 3);
+      if (Math.abs(v2 - 0.5) < 0.006) w[i] = VERD;
     }
 
     // ---- crystal clusters ------------------------------------------------------
@@ -124,12 +124,12 @@ export class World {
       for (let y = SY - 1; y >= 0; y--) if (w[idx(x, y, z)]) return y;
       return -1;
     };
-    for (let n = 0; n < 70; n++) {
+    for (let n = 0; n < 40; n++) {
       const a = rng() * Math.PI * 2, r = 8 + rng() * 42;
       const x = Math.round(CX + Math.cos(a) * r), z = Math.round(CZ + Math.sin(a) * r);
       if (!this.inB(x, 0, z)) continue;
       const y = surfY(x, z); if (y < 12 || y > 54) continue;
-      const size = 2 + Math.floor(rng() * 4);
+      const size = 2 + Math.floor(rng() * 3);
       for (let k = 0; k < size; k++) {
         const ox = x + Math.round((rng() - 0.5) * 3);
         const oy = y + 1 + Math.round(rng() * 2);

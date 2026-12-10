@@ -5,8 +5,12 @@ floating in the void, inlaid with glowing veins. You are a **Wick**: your
 Lumen is simultaneously your light radius, your health, and your currency.
 Offer it to the central Beacon to push back the dark.
 
-Live: **https://isovox.clydex.qd.je** (client on GitHub Pages; the authoritative
-server runs on the VM and is reached through a serveo tunnel at
+Live: **https://isovox.clydex.qd.je** (client on GitHub Pages) and
+**https://isovox.serveousercontent.com** (direct tunnel; serveo shows a one-time
+"Continue to Site" warning on free tunnels). Both reach the same authoritative
+server running on the VM. The custom domain needs a GitHub-issued TLS cert,
+which can lag DNS propagation by several minutes; the serveo origin works
+immediately.
 `wss://isovox.serveousercontent.com`).
 
 ## Play

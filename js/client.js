@@ -19,8 +19,8 @@ const PALETTES = {
     label: 'Ember',
     colors: {
       1: [.150, .163, .188], 2: [.150, .205, .176], 3: [.115, .112, .118], 4: [.560, .545, .505],
-      5: [.245, .255, .285], 6: [1.00, .590, .215], 7: [.300, .860, .700], 8: [.620, .800, 1.00],
-      9: [1.00, .720, .360]
+      5: [.245, .255, .285], 6: [1.00, .450, .100], 7: [.150, .800, .520], 8: [.520, .760, 1.00],
+      9: [1.00, .600, .220]
     },
     fog: 0x05070a, ambient: 0x22303c, ambInt: .55, hemi: [0x35485a, 0x090b0e, .38],
     sun: 0x8fa8bd, sunInt: .26, lampCol: [1.0, .72, .42], sky: 0x04060a
@@ -124,7 +124,7 @@ function rebuildGlow() {
     if (!exposed) continue;
 
     const c = pal[t] || [1, 1, 1];
-    const power = (t === 8 || t === 9) ? 1.0 : 0.62;
+    const power = (t === 8 || t === 9) ? 0.9 : 0.5;
     const gx = Math.floor(x / GCELL), gy = Math.floor(y / GCELL), gz = Math.floor(z / GCELL);
     for (let a = -RC; a <= RC; a++) for (let b = -RC; b <= RC; b++) for (let d = -RC; d <= RC; d++) {
       const ix = gx + a, iy = gy + b, iz = gz + d;
@@ -190,7 +190,7 @@ function initThree() {
 
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.5, 0.4, 0.85);
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.42, 0.45, 0.5);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
@@ -254,7 +254,7 @@ function rebuildChunk(key) {
   }
   const pal = PALETTES[paletteKey];
   const data = buildChunk(world, cx, cz, {
-    cat: CAT, colors: pal.colors, glowAt, useAO: aoOn, emissiveScale: 1.4
+    cat: CAT, colors: pal.colors, glowAt, useAO: aoOn, emissiveScale: 1.15
   });
 
   const rec = { solid: null, emit: null };
