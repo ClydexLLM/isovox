@@ -11,7 +11,6 @@ Live: **https://isovox.clydex.qd.je** (client on GitHub Pages) and
 server running on the VM. The custom domain needs a GitHub-issued TLS cert,
 which can lag DNS propagation by several minutes; the serveo origin works
 immediately.
-`wss://isovox.serveousercontent.com`).
 
 ## Play
 
